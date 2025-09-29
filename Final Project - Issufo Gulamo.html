@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Humanitarian Connect - Issufo Gulamo</title>
+  <style>
+    /* Basic site style */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    header {
+      background: #004aad;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #00367a;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h1, h2 {
+      color: #004aad;
+    }
+
+    .search-box {
+      margin: 20px 0;
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"], select {
+      padding: 10px;
+      flex: 1;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 15px;
+      background: #004aad;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00367a;
+    }
+
+    .results {
+      margin-top: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 15px;
+    }
+
+    footer {
+      background: #004aad;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Humanitarian Connect</h1>
+    <p>Making it easier to access reliable humanitarian organizations</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#search">Search</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <div class="container" id="home">
+    <h2>Welcome!</h2>
+    <p>This website aims to support researchers, students, and organizations in finding <strong>official humanitarian entities</strong> operating in Africa.</p>
+  </div>
+
+  <div class="container" id="search">
+    <h2>Search Organizations</h2>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Enter a keyword (e.g., health, refugees)">
+      <select id="filterCategory">
+        <option value="">All categories</option>
+        <option value="health">Health</option>
+        <option value="education">Education</option>
+        <option value="refugees">Refugees</option>
+        <option value="development">Rural Development</option>
+      </select>
+      <button onclick="searchEntities()">Search</button>
+    </div>
+
+    <div class="results" id="results"></div>
+  </div>
+
+  <div class="container" id="about">
+    <h2>About the Project</h2>
+    <p><strong>Humanitarian Connect</strong> is an online directory of international organizations committed to humanitarian aid, especially across the African continent.</p>
+    <p>Author: <strong>Issufo Gulamo</strong></p>
+  </div>
+
+  <footer>
+    <p>© 2025 Humanitarian Connect - Created by Issufo Gulamo</p>
+  </footer>
+
+  <script>
+    // Sample database of organizations
+    const entities = [
+      { name: "UNICEF", category: "education", link: "https://www.unicef.org", desc: "Focus on education, health, and child protection." },
+      { name: "International Red Cross", category: "health", link: "https://www.icrc.org", desc: "Responds to humanitarian crises and emergency health." },
+      { name: "UNHCR - United Nations High Commissioner for Refugees", category: "refugees", link: "https://www.unhcr.org", desc: "Protection and assistance for refugees and displaced people." },
+      { name: "FAO - Food and Agriculture Organization", category: "development", link: "https://www.fao.org", desc: "Fighting hunger and supporting rural development." }
+    ];
+
+    // Search function
+    function searchEntities() {
+      const keyword = document.getElementById("searchInput").value.toLowerCase();
+      const category = document.getElementById("filterCategory").value;
+      const resultsDiv = document.getElementById("results");
+
+      resultsDiv.innerHTML = "";
+
+      const filtered = entities.filter(e =>
+        (e.name.toLowerCase().includes(keyword) || e.desc.toLowerCase().includes(keyword)) &&
+        (category === "" || e.category === category)
+      );
+
+      if (filtered.length > 0) {
+        filtered.forEach(e => {
+          const card = document.createElement("div");
+          card.classList.add("card");
+          card.innerHTML = `<h3>${e.name}</h3>
+                            <p>${e.desc}</p>
+                            <a href="${e.link}" target="_blank">Visit official website</a>`;
+          resultsDiv.appendChild(card);
+        });
+      } else {
+        resultsDiv.innerHTML = "<p>No organizations found for this search.</p>";
+      }
+    }
+  </script>
+</body>
+</html>
